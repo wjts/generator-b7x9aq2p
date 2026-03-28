@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvanas Boosting Template Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <div class="logo-area">
+                    <span class="logo-icon">🔥</span>
+                    <h1>Sylvanas Boost Generator</h1>
+                </div>
+                <p class="subtitle">Create beautifully formatted Discord templates for your boosting runs.</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="players-container" id="playersContainer">
+                <!-- Players will be injected here via JS -->
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h2>Discord Output</h2>
+                    <div class="header-actions">
+                        <button id="settingsBtn" class="btn-secondary">
+                            <span class="btn-icon">⚙️</span> Customize Template
+                        </button>
+                        <button id="copyBtn" class="btn-primary">
+                            <span class="btn-icon">📋</span> Copy to Clipboard
+                        </button>
+                    </div>
+                </div>
+                <div class="preview-content">
+                    <pre id="outputPreview">Output will appear here...</pre>
+                </div>
+                <div id="copyToast" class="toast hidden">Copied to clipboard! 🚀</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Template Customization Modal -->
+    <div id="templateModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Customize Template</h2>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-info">Use the following variables to customize how each player's row is formatted in the output:</p>
+                <ul class="variables-list">
+                    <li><code>%role%</code> - Role icon (e.g., :tank:)</li>
+                    <li><code>%class%</code> - Player's class</li>
+                    <li><code>%ilvl%</code> - Item level (e.g., :crossed_swords: 270ilvl)</li>
+                    <li><code>%raiderio%</code> - Raider.io score (e.g., :raiderio: 2735)</li>
+                    <li><code>%faction%</code> - Faction icon (e.g., :Horde:)</li>
+                    <li><code>%trade%</code> - Trade details (e.g., Trade: ✅ notrade for: ring)</li>
+                    <li><code>%keystone%</code> - Full keystone info (e.g., / :keystone: Skyreach 13)</li>
+                    <li><code>%raw_ilvl%</code>, <code>%raw_rio%</code>, <code>%raw_dungeon%</code>, <code>%raw_key%</code> - Raw input values without any emoji prefixes</li>
+                </ul>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label>Row Template</label>
+                    <textarea id="templateInput" class="input-field" rows="4"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="resetTemplateBtn" class="btn-secondary">Reset to Default</button>
+                <button id="saveTemplateBtn" class="btn-primary">Save Template</button>
+            </div>
+        </div>
+    </div>
+
+    <datalist id="classesList">
+        <option value="Death Knight"></option>
+        <option value="Demon Hunter"></option>
+        <option value="Druid"></option>
+        <option value="Evoker"></option>
+        <option value="Hunter"></option>
+        <option value="Mage"></option>
+        <option value="Monk"></option>
+        <option value="Paladin"></option>
+        <option value="Priest"></option>
+        <option value="Rogue"></option>
+        <option value="Shaman"></option>
+        <option value="Warlock"></option>
+        <option value="Warrior"></option>
+    </datalist>
+
+    <datalist id="dungeonsList">
+        <option value="Magister's Terrace"></option>
+        <option value="Maisara Caverns"></option>
+        <option value="Nexus-Point Xenas"></option>
+        <option value="Windrunner Spire"></option>
+        <option value="Algeth'ar Academy"></option>
+        <option value="Seat of the Triumvirate"></option>
+        <option value="Skyreach"></option>
+        <option value="Pit of Saron"></option>
+    </datalist>
+
+    <script src="script.js"></script>
+</body>
+</html>
